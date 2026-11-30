@@ -1,0 +1,49 @@
+{
+  "name": "hueproof-mcp",
+  "version": "0.3.0",
+  "description": "MCP server that proofs colors for AI agents: WCAG 2 and APCA contrast, color vision deficiencies and the smallest lightness fixes.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "color",
+    "contrast",
+    "wcag",
+    "apca",
+    "accessibility",
+    "color-blindness",
+    "palette"
+  ],
+  "homepage": "https://github.com/CodeBrauer/hueproof/tree/main/mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeBrauer/hueproof.git",
+    "directory": "mcp"
+  },
+  "bugs": "https://github.com/CodeBrauer/hueproof/issues",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "bin": {
+    "hueproof-mcp": "dist/index.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "apca-w3": "^0.1.9",
+    "culori": "^4.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "color-name-list": "^14.86.0",
+    "tsdown": "^0.23.7"
+  }
+}
