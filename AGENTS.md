@@ -11,8 +11,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Hueproof
 
 Accessible color palette generator and contrast checker. A static Next.js site (App Router,
-`output: "export"`) in English and German, with no backend. Start with `README.md`; the details are in
-`docs/` (`architecture.md`, `color-logic.md`, `design.md`, `recipes.md`).
+`output: "export"`) in English and German, with no backend, plus an MCP server for AI agents in `mcp/` that
+reuses the color logic. Start with `README.md`; the details are in `docs/` (`architecture.md`, `color-logic.md`,
+`design.md`, `recipes.md`, `mcp.md`).
 
 ## Commands
 
@@ -23,8 +24,9 @@ Node 24 or newer, pnpm.
 | `pnpm dev` | Dev server |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript |
-| `pnpm test` | Vitest, the color logic and the helpers in `src/lib/` |
+| `pnpm test` | Vitest, the color logic, the helpers in `src/lib/` and the MCP server |
 | `pnpm build` | Static export to `out/` |
+| `pnpm --filter hueproof-mcp build` | Bundles the MCP server to `mcp/dist/` |
 | `pnpm og-image` | Regenerates the icon and the link preview images |
 | `pnpm ship` | Checks, builds and rsyncs to `DEPLOY_HOST:DEPLOY_PATH` from `.env.local` (needs SSH access) |
 
@@ -34,7 +36,8 @@ the browser: light and dark, English and German, and at 375 px and 320 px width.
 ## Rules
 
 - **Static only.** No API routes, server actions, middleware, cookies or anything else that needs a server
-  at request time. `pnpm build` must keep producing a complete site in `out/`.
+  at request time. `pnpm build` must keep producing a complete site in `out/`. The MCP server in `mcp/` is a
+  separate package that runs on the agent's machine; it follows the rules in `docs/mcp.md`.
 - **The URL fragment belongs to the palette.** Never link to `#anchors` and never write `location.hash`
   yourself; change the palette through `paletteActions` in `src/lib/palette-store.ts`.
 - **Color logic stays out of components.** Calculations go into `src/lib/color/` as pure functions on
@@ -68,4 +71,5 @@ src/lib/color/     Contrast, vision simulation, differences, fixes, formats, nam
 src/lib/           Palette store, import, export, storage, SVG rendering
 src/i18n/          Dictionaries (en.tsx is the reference) and locale helpers
 src/data/          Sourced statements for the Meaning tab
+mcp/               MCP server for AI agents (npm package hueproof-mcp), built on src/lib/color/
 ```
