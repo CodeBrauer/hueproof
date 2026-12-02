@@ -39,6 +39,19 @@ color conversions and export. No backend: the palette lives in the URL fragment
   for the Professional, Education, Organization, Government and Enterprise plans
   ([Figma help](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables))
 
+## Use with AI agents
+
+`hueproof-mcp` is an [MCP](https://modelcontextprotocol.io) server with the same checks, so an agent such as
+Claude Code, Codex or Cursor can proof colors while it designs: text contrast, color vision deficiencies and the
+smallest fixes, plus a link that opens the palette in Hueproof. It runs on your machine and makes no network
+requests.
+
+```bash
+claude mcp add --scope user hueproof -- npx -y hueproof-mcp
+```
+
+Setup for other clients, the tools, prompts and example prompts are in [mcp/README.md](mcp/README.md).
+
 ## Compared with other palette tools
 
 Checked on 21 November 2026 by using each tool in the browser without an account; Coolors' plans are taken
@@ -86,9 +99,10 @@ pnpm dev
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Dev server on http://localhost:3000 |
-| `pnpm test` | Unit tests for the color logic (Vitest) |
+| `pnpm test` | Unit tests for the color logic and the MCP server (Vitest) |
 | `pnpm lint` / `pnpm typecheck` | ESLint / TypeScript |
 | `pnpm build` | Static export to `out/` |
+| `pnpm --filter hueproof-mcp build` | Bundles the MCP server to `mcp/dist/` (see [docs/mcp.md](docs/mcp.md)) |
 | `pnpm og-image` | Regenerates the app icon and the link preview image of each language from the default palette |
 | `pnpm ship` | Checks, builds and copies the site to the web server (see Deployment) |
 
@@ -151,6 +165,7 @@ small screens and as the icon it is a ring of the palette's colors with a check 
 | [docs/color-logic.md](docs/color-logic.md) | What each color module calculates, and which numbers are standards or heuristics |
 | [docs/design.md](docs/design.md) | Design rules, type, tokens, building blocks |
 | [docs/recipes.md](docs/recipes.md) | How to add a text, an export format, an analysis tab, a source |
+| [docs/mcp.md](docs/mcp.md) | How the MCP server is built, tested and released |
 | [AGENTS.md](AGENTS.md) | Working rules for coding agents |
 
 ## Structure
@@ -162,6 +177,7 @@ src/lib/color/     Color logic without UI: contrast, vision simulation, fixes, f
 src/lib/           Palette store (URL + history), import, export, storage
 src/components/    UI; analysis/ holds the four analysis tabs, dialogs/ the import, export and library dialogs
 src/data/          Sourced statements for the "Meaning" tab (both languages); the hex word list
+mcp/               MCP server for AI agents (npm package hueproof-mcp), built on src/lib/color/
 scripts/           Open Graph image and hex word list generators
 docs/              Short documents on architecture, color logic, design and common changes
 ```

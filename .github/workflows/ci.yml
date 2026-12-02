@@ -24,3 +24,4 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_SITE_URL: https://hueproof.codebrauer.com
+      - run: pnpm --filter hueproof-mcp build

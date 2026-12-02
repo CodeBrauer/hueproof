@@ -66,9 +66,10 @@ See "Languages" in the [README](../README.md).
 
 ## Release a version
 
-1. Set `version` in `package.json` in a PR titled `chore: release X.Y.Z`.
+1. Set `version` in `package.json` and `mcp/package.json` in a PR titled `chore: release X.Y.Z`.
 2. After the merge, tag and publish from `main`:
    `gh release create vX.Y.Z --target main --generate-notes --notes "<one-paragraph summary>"`.
    The generated notes list the merged PRs by title, which follow Conventional Commits; the summary goes
    above them.
 3. Deploy with `pnpm ship`.
+4. Publish the MCP server to npm with `pnpm --filter hueproof-mcp publish` (see [mcp.md](mcp.md)).

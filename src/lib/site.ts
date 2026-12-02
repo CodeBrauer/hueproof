@@ -1,6 +1,8 @@
 // No imports on purpose: the Open Graph image script runs this file directly in Node.
 
 export const SITE_NAME = "Hueproof";
+/** Address of the live site, for palette links made outside a build of the site, such as by the MCP server. */
+export const LIVE_SITE_URL = "https://hueproof.codebrauer.com";
 export const REPOSITORY_URL = "https://github.com/CodeBrauer/hueproof";
 /** Google Form for feedback and ideas, so giving feedback needs no GitHub account. */
 export const FEEDBACK_URL =

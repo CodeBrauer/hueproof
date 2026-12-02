@@ -69,7 +69,11 @@ src/lib/          Store, import, export, storage, SVG rendering of the palette a
 src/hooks/        Thin React bindings for the above
 src/components/   UI; ui/ holds the shadcn primitives
 src/i18n/         Dictionaries and locale helpers
+mcp/              MCP server for AI agents; uses src/lib/color/ and src/lib/site.ts, nothing else
 ```
+
+The MCP server is a separate npm package that runs on the agent's machine, not part of the site: see
+[mcp.md](mcp.md).
 
 `src/lib/site.ts`, `src/lib/palette-image.ts` and `src/lib/color/types.ts` have no imports on purpose:
 `scripts/generate-og-image.mjs` runs them directly in Node.
