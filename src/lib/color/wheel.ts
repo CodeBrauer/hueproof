@@ -13,8 +13,10 @@ function normalizeHue(angle: number): number {
   return ((angle % HUE_TURN) + HUE_TURN) % HUE_TURN;
 }
 
-function withHue(color: Oklch, hue: number): string {
-  return formatHex(clampChroma({ ...color, h: normalizeHue(hue) }, "oklch"));
+function withHue(hex: string, color: Oklch, hue: number): string {
+  const turned = formatHex(clampChroma({ ...color, h: normalizeHue(hue) }, "oklch"));
+  // Rounding to 8-bit channels can drop a near-neutral color's hue, which would leave it gray for good.
+  return toOklch(turned)?.h === undefined ? hex : turned;
 }
 
 /** Turn the unlocked, chromatic colors together, reducing chroma only as needed for sRGB. */
@@ -23,7 +25,7 @@ export function rotatePaletteHues(colors: readonly WheelColor[], deltaAngle: num
   return colors.map(({ hex, locked }) => {
     if (locked || delta === 0) return hex;
     const color = toOklch(hex);
-    return color?.h === undefined ? hex : withHue(color, color.h + delta);
+    return color?.h === undefined ? hex : withHue(hex, color, color.h + delta);
   });
 }
 
@@ -41,7 +43,7 @@ export function setPaletteHarmony(
   if (base?.h === undefined) return result;
 
   const hue = base.h + normalizeHue(deltaAngle);
-  result[anchorIndex] = withHue(base, hue);
+  result[anchorIndex] = withHue(anchor.hex, base, hue);
   const offsets = harmonyHueOffsets(harmony);
   let slot = 0;
   for (let distance = 1; distance < colors.length; distance++) {
@@ -50,7 +52,7 @@ export function setPaletteHarmony(
     if (locked) continue;
     const color = toOklch(hex);
     if (color?.h === undefined) continue;
-    result[index] = withHue(color, hue + offsets[slot % offsets.length]);
+    result[index] = withHue(hex, color, hue + offsets[slot % offsets.length]);
     slot++;
   }
   return result;

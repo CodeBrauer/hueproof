@@ -61,6 +61,13 @@ describe("palette wheel", () => {
     }
   });
 
+  it.each(["#feffff", "#fffffe", "#010000"])("never turns the near-neutral %s into a color without hue", (hex) => {
+    for (let delta = -360; delta <= 360; delta++) {
+      const [turned] = rotatePaletteHues([{ hex, locked: false }], delta);
+      expect(toOklch(turned)!.h, `turned by ${delta}° to ${turned}`).toBeDefined();
+    }
+  });
+
   it("reduces chroma at a boundary while keeping lightness and the target hue", () => {
     const hex = "#00ff00";
     const [turned] = rotatePaletteHues([{ hex, locked: false }], 120);
