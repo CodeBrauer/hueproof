@@ -1,4 +1,5 @@
 import { SourceLink } from "@/components/source-link";
+import { useOmitSmallInk } from "@/hooks/use-omit-small-ink";
 import { useLocale, useT } from "@/i18n/context";
 import { formatPercent } from "@/i18n/locales";
 import { contrastTier, contrastValue, formatContrast, type ContrastMode } from "@/lib/color/contrast";
@@ -10,7 +11,7 @@ import type { ExportColor } from "@/lib/export";
 import { REFERENCES } from "@/lib/references";
 import { SITE_NAME } from "@/lib/site";
 
-const REPORT_FORMATS = ["hex", "rgb", "cmyk"];
+const REPORT_FORMATS: readonly string[] = ["hex", "rgb", "cmyk"];
 
 function PrintSwatch({ hex }: { hex: string }) {
   return <span className="palette-report-swatch" style={{ backgroundColor: hex }} aria-hidden="true" />;
@@ -121,6 +122,7 @@ export function PaletteReport({ colors, pairs }: { colors: ExportColor[]; pairs?
   const locale = useLocale();
   const hexes = colors.map((color) => color.hex);
   const balance = pairs ? temperatureBalance(hexes) : null;
+  const [omitSmallInk] = useOmitSmallInk();
 
   return (
     <article className="palette-report">
@@ -137,7 +139,7 @@ export function PaletteReport({ colors, pairs }: { colors: ExportColor[]; pairs?
           {colors.map(({ hex, name }, index) => (
             <tr key={index}>
               <th scope="row"><PrintSwatch hex={hex} /> {index + 1}. {name}</th>
-              {colorFormats(hex).filter(({ id }) => REPORT_FORMATS.includes(id)).map(({ id, plain }) => (
+              {colorFormats(hex, { omitSmallInk }).filter(({ id }) => REPORT_FORMATS.includes(id)).map(({ id, plain }) => (
                 <td key={id}>{id === "hex" ? `#${plain}` : plain}</td>
               ))}
               {pairs && <td>{t.temperature.labels[classifyTemperature(hex)]}</td>}
