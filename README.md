@@ -25,6 +25,8 @@ color conversions and export. No backend: the palette lives in the URL fragment
 - Color vision: seven simulated deficiencies with how common each group is, pairwise ΔE, largest set
   without a confusable pair
 - Warm/cool balance; preview as a business card, presentation slide, pattern and illustration with role assignment
+- Palette lightness scales: compare ten shared OKLCH stops per color, check text contrast on white and black,
+  and copy or add any swatch
 - Per color: HEX, RGB, HSL, HWB, CMYK, LAB, LCH, LUV, XYZ, OKLCH; shades, tints, tones, harmonies; sourced notes on meaning
 - Import from pasted text (hex codes separated by commas, spaces or lines, CSS, `name: #hex`, Coolors links)
 - Colors from an image: choose a file, drop or paste it, or take a photo on a phone. Start from its dominant colors,
@@ -175,7 +177,7 @@ src/app/           One route group per language, each with its own root layout
 src/i18n/          Dictionaries and locale helpers
 src/lib/color/     Color logic without UI: contrast, vision simulation, fixes, formats, URL
 src/lib/           Palette store (URL + history), import, export, storage
-src/components/    UI; analysis/ holds the four analysis tabs, dialogs/ the import, export and library dialogs
+src/components/    UI; analysis/ holds the five analysis tabs, dialogs/ the import, export and library dialogs
 src/data/          Sourced statements for the "Meaning" tab (both languages); the hex word list
 mcp/               MCP server for AI agents (npm package hueproof-mcp), built on src/lib/color/
 scripts/           Open Graph image and hex word list generators

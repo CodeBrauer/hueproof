@@ -78,6 +78,7 @@ export const de: Dictionary = {
     allDistinct: "Alle Farben unterscheidbar",
     temperature: (warm, cool) => `${warm} warm · ${cool} kühl`,
     preview: "Karte, Folie und Muster",
+    scales: "Von hell bis dunkel",
   },
 
   tabs: {
@@ -86,6 +87,15 @@ export const de: Dictionary = {
     vision: "Farbsehen",
     temperature: "Temperatur",
     preview: "Vorschau",
+    scales: "Stufen",
+  },
+
+  scales: {
+    title: "Helligkeitsstufen der Palette",
+    description: "Vergleiche Farben bei gleicher OKLCH-Helligkeit. Der Kontrast gilt jeweils für die Farbe als Text auf Weiß und auf Schwarz. Wähle ein Farbfeld, um es zu kopieren oder zur Palette hinzuzufügen. Mit den Pfeiltasten wechselst du zwischen den Farbfeldern.",
+    color: "Palettenfarbe",
+    onWhite: "Auf Weiß",
+    onBlack: "Auf Schwarz",
   },
 
   tiers: {

@@ -86,6 +86,7 @@ export const en = {
     allDistinct: "All colors distinguishable",
     temperature: (warm: string, cool: string) => `${warm} warm · ${cool} cool`,
     preview: "Card, slide and pattern",
+    scales: "Light to dark",
   },
 
   tabs: {
@@ -94,6 +95,15 @@ export const en = {
     vision: "Color vision",
     temperature: "Temperature",
     preview: "Preview",
+    scales: "Scales",
+  },
+
+  scales: {
+    title: "Palette lightness scales",
+    description: "Compare colors at the same OKLCH lightness. Each swatch is measured as text on white and on black. Select a swatch to copy it or add it to the palette. The arrow keys move between swatches.",
+    color: "Palette color",
+    onWhite: "On white",
+    onBlack: "On black",
   },
 
   tiers: {
