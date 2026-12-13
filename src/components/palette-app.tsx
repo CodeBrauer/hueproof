@@ -23,6 +23,7 @@ import { ColorDrawer } from "@/components/color-drawer";
 import { ExportDialog } from "@/components/dialogs/export-dialog";
 import { ImportDialog } from "@/components/dialogs/import-dialog";
 import { LibraryDialog } from "@/components/dialogs/library-dialog";
+import { PaletteWheel } from "@/components/palette-wheel";
 import { Toolbar, type DialogId } from "@/components/toolbar";
 import { useColorNames } from "@/hooks/use-color-names";
 import { useCopy } from "@/hooks/use-copy";
@@ -196,6 +197,7 @@ export function PaletteApp() {
 
       {colors && (
         <>
+          <PaletteWheel colors={colors} />
           <TabsPrimitive.Root value={tab} onValueChange={(next) => setTab(next as AnalysisTab)} className="pt-10 pb-10">
             {/* The tabs are large words; the selected one is dark and carries the accent dot. */}
             <TabsPrimitive.List

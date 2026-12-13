@@ -1,3 +1,4 @@
+import { converter } from "culori";
 import { beforeAll, describe, expect, it } from "vitest";
 import { apcaLc, contrastTier, formatContrast, nearMissTarget, pairContrast, readableOn, wcagRatio } from "./contrast";
 import { analyzePairs, colorDifference, largestSafeSet } from "./difference";
@@ -20,9 +21,84 @@ import { DEFAULT_PALETTE } from "./types";
 import { parsePalette, serializePalette } from "./url";
 import { harmonies, shades, tints } from "./variations";
 import { simulate } from "./vision";
+import { rotatePaletteHues, setPaletteHarmony } from "./wheel";
 
 const [gold, white, emerald, red, mint] = DEFAULT_PALETTE.map((color) => color.hex);
 const hexes = [gold, white, emerald, red, mint];
+
+const toOklch = converter("oklch");
+
+function hueDistance(a: number, b: number): number {
+  const distance = Math.abs(a - b) % 360;
+  return Math.min(distance, 360 - distance);
+}
+
+describe("palette wheel", () => {
+  const palette = ["#9a6683", "#738c62", "#648398"].map((hex) => ({ hex, locked: false }));
+
+  it.each([23, -367, 1085])("turns each unlocked hue by %d° across either end of the range", (delta) => {
+    const turned = rotatePaletteHues(palette, delta);
+    for (const [index, color] of palette.entries()) {
+      const before = toOklch(color.hex)!;
+      const after = toOklch(turned[index])!;
+      expect(hueDistance(after.h!, before.h! + delta)).toBeLessThan(2);
+      expect(after.l).toBeCloseTo(before.l, 2);
+      expect(after.c).toBeCloseTo(before.c, 2);
+    }
+  });
+
+  it("preserves locked colors, grays and full turns exactly", () => {
+    const fixed = [
+      { hex: "#ff0000", locked: true },
+      { hex: "#000000", locked: false },
+      { hex: "#808080", locked: false },
+      { hex: "#ffffff", locked: false },
+    ];
+    const colors = [...fixed, ...palette];
+    expect(rotatePaletteHues(colors, 120).slice(0, fixed.length)).toEqual(fixed.map(({ hex }) => hex));
+    for (const delta of [0, -720, 1080, Number.NaN]) {
+      expect(rotatePaletteHues(colors, delta)).toEqual(colors.map(({ hex }) => hex));
+    }
+  });
+
+  it("reduces chroma at a boundary while keeping lightness and the target hue", () => {
+    const hex = "#00ff00";
+    const [turned] = rotatePaletteHues([{ hex, locked: false }], 120);
+    const before = toOklch(hex)!;
+    const after = toOklch(turned)!;
+    expect(isFullHex(turned)).toBe(true);
+    expect(after.c).toBeLessThan(before.c);
+    expect(after.l).toBeCloseTo(before.l, 2);
+    expect(hueDistance(after.h!, before.h! + 120)).toBeLessThan(2);
+  });
+
+  it.each([
+    ["complementary", [180, 180, 180]],
+    ["analogous", [-30, 30, -30]],
+    ["triadic", [120, 240, 120]],
+    ["monochromatic", [0, 0, 0]],
+  ] as const)("applies %s offsets in palette order without using locked or gray slots", (rule, offsets) => {
+    const colors = [...palette, { hex: "#555555", locked: false }, { hex: "#da0088", locked: true }, palette[0]];
+    const turned = setPaletteHarmony(colors, 1, 21, rule);
+    const anchorHue = toOklch(turned[1])!.h!;
+    expect(hueDistance(anchorHue, toOklch(colors[1].hex)!.h! + 21)).toBeLessThan(2);
+    expect(turned.slice(3, 5)).toEqual(["#555555", "#da0088"]);
+    for (const [index, offset] of [2, 5, 0].map((index, order) => [index, offsets[order]])) {
+      const before = toOklch(colors[index].hex)!;
+      const after = toOklch(turned[index])!;
+      expect(hueDistance(after.h!, anchorHue + offset)).toBeLessThan(2);
+      expect(after.l).toBeCloseTo(before.l, 2);
+      expect(after.c).toBeCloseTo(before.c, 2);
+    }
+  });
+
+  it("leaves the palette alone when the harmony anchor is gray or locked", () => {
+    const colors = [...palette, { hex: "#555555", locked: false }, { hex: "#da0088", locked: true }];
+    for (const anchor of [3, 4]) {
+      expect(setPaletteHarmony(colors, anchor, 21, "triadic")).toEqual(colors.map(({ hex }) => hex));
+    }
+  });
+});
 
 describe("normalizeHex", () => {
   it.each([

@@ -53,6 +53,8 @@ During prerendering and the first client render it returns `null`, and the page 
   as a link. Undo and redo call `history.back()` and `history.forward()`.
 - Dragging the color picker would flood the history, so those changes are folded into one entry once they
   pause for 400 ms. Locking a color replaces the current entry instead of adding one.
+- The color wheel previews a pointer drag inside the wheel and commits it to the palette as one history
+  entry on release. A canceled gesture leaves the palette and history untouched.
 - The first write is deferred by one tick. Next's router hooks into the history API after hydration; a
   write before that would drop the router's own state from the entry.
 - Links from before the fragment format (`?c=…&n=…`) still open.

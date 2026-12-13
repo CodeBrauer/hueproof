@@ -13,6 +13,7 @@ All of it lives in `src/lib/color/` as pure functions. Colors are lowercase `#rr
 | `temperature.ts` | Warm, neutral or cool? | Colour-heat model of Ou et al. (2004) |
 | `roles.ts` | Which color could be background, text, primary? | Sorted by OKLCH lightness and chroma |
 | `generate.ts` | New colors for the unlocked slots | Hue scheme around a locked color, in OKLCH |
+| `wheel.ts` | How do editable hues move together? | OKLCH rotation and harmony offsets from `variations.ts` |
 | `naming.ts` | A name for a color | Nearest entry of `color-name-list` in OKLab, loaded on demand |
 | `hexword.ts` | Does the hex code spell a word (`#C0FFEE`)? | Exact lookup in `src/data/hex-words.ts`, a static list of 556 six-letter words (ISC, from [melted/hexwords](https://github.com/melted/hexwords)) |
 | `image.ts` | Which colors dominate an image, where do they sit, and which color is under a point? | Modified median cut (MMCQ) in OKLCH through [`colorthief`](https://github.com/lokesh/color-thief), on a scaled-down copy of the image; locations by distance in OKLab on a grid |
@@ -64,6 +65,10 @@ All of it lives in `src/lib/color/` as pure functions. Colors are lowercase `#rr
   is left out, so near-neutral colors read as neutral.
 - **Roles are a first guess:** lightest color as background, darkest as text, with five or more colors the
   second lightest as surface, then the most colorful of the rest as primary and accent.
+- **The color wheel** plots OKLCH hue as angle and chroma as radius. Rotate together adds the same angle to
+  each unlocked hue. Harmony modes cycle their offsets through unlocked chromatic colors in palette order
+  after the moved color. Monochromatic gives them all the moved hue. Lightness and chroma stay as close as
+  the sRGB gamut and hex rounding allow. Locked colors and grays stay in place.
 - **Colors from an image** come from a copy at most 512 px on its longer side, of which at most 65,536 pixels
   are sampled. If the sampled pixels are all transparent, every pixel is read, so a sparse image does not turn into
   the black of its transparent pixels. They are listed most common first. White counts like any other color
