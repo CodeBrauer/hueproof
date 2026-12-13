@@ -18,6 +18,7 @@ export function SiteInfo({ locale }: { locale: Locale }) {
       answer: info.faq.method.answer(
         <SourceLink reference={REFERENCES.wcagContrast} />,
         <SourceLink reference={REFERENCES.apca} />,
+        <SourceLink reference={REFERENCES.wcag3Contrast} />,
       ),
     },
     {

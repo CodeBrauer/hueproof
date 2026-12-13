@@ -9,6 +9,10 @@ export const REFERENCES = {
     label: "WCAG 2.2, Success Criterion 1.4.3",
     url: "https://www.w3.org/TR/WCAG22/#contrast-minimum",
   },
+  wcag3Contrast: {
+    label: "WCAG 3.0 Working Draft, Text contrast",
+    url: "https://www.w3.org/TR/wcag-3.0/#text-contrast-sufficient-minimum",
+  },
   apca: { label: "APCA", url: "https://github.com/Myndex/SAPC-APCA" },
   visionModel: {
     label: "Machado, Oliveira & Fernandes (2009)",

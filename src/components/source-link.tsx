@@ -7,10 +7,11 @@ export function SourceLink({ reference }: { reference: Reference }) {
       href={reference.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-foreground"
+      // Inline, so a long label wraps with the text around it instead of moving to a line of its own.
+      className="underline underline-offset-2 hover:text-foreground"
     >
       {reference.label}
-      <ExternalLink className="size-3" aria-hidden="true" />
+      <ExternalLink className="ml-1 inline size-3 align-baseline" aria-hidden="true" />
     </a>
   );
 }

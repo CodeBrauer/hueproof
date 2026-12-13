@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { BusinessCardVisual, PatternVisual, SlideVisual, type VisualColors } from "@/components/analysis/key-visuals";
+import {
+  BusinessCardVisual,
+  IllustrationVisual,
+  PatternVisual,
+  SlideVisual,
+  type VisualColors,
+} from "@/components/analysis/key-visuals";
 import { TierBadge } from "@/components/analysis/tier-badge";
 import { Field, Panel } from "@/components/panel";
 import { SwatchLabel } from "@/components/swatch-label";
@@ -52,6 +58,7 @@ export function PreviewPanel({ colors, nameOf }: PreviewPanelProps) {
     { caption: t.preview.visuals.card, Visual: BusinessCardVisual },
     { caption: t.preview.visuals.slide, Visual: SlideVisual },
     { caption: t.preview.visuals.pattern, Visual: PatternVisual },
+    { caption: t.preview.visuals.illustration, Visual: IllustrationVisual },
   ];
 
   return (
