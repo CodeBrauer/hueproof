@@ -142,7 +142,7 @@ function WheelEditor({ colors }: { colors: Colors }) {
     }
     event.preventDefault();
     // Keep unrounded input through consecutive keystrokes, especially for near-neutral colors.
-    const current = paletteActions.applyWheelHues(colors, turn(from, index, delta, mode));
+    const current = paletteActions.applyWheelHues(colors, turn(from, index, delta, mode), `wheel:${colors[index].id}`);
     keys.current = current ? { from, current, index, delta } : null;
   }
 
