@@ -184,3 +184,28 @@ export function PatternVisual({ colors, texts }: VisualProps) {
     </svg>
   );
 }
+
+/** A potted flower arrangement, composed from the palette's semantic roles. */
+export function IllustrationVisual({ colors, texts }: VisualProps) {
+  const { background, surface, text, primary, accent, onPrimary, onAccent } = colors;
+  return (
+    <svg viewBox={VIEW_BOX} role="img" aria-label={texts.visuals.illustration} className="block w-full">
+      <rect width="480" height="300" fill={background} />
+      <path d="M52 300V112a188 188 0 0 1 376 0v188z" fill={surface} />
+      <circle cx="356" cy="82" r="34" fill={accent} />
+      <path d="M0 248c93-27 158-15 240 3s154 7 240-12v61H0z" fill={primary} />
+
+      <g fill="none" stroke={text} strokeLinecap="round" strokeLinejoin="round" strokeWidth="5">
+        <path d="M240 210V91m0 72-48-47m48 28 45-52m-45 100-53-33m53 3 55-32" />
+      </g>
+      <path d="M192 116c-28-2-44-17-48-43 28 1 45 15 48 43zm48 28c2-29 17-44 45-48-2 28-16 44-45 48zm-53 34c-27-2-43-16-47-43 27 1 43 15 47 43zm53-25c3-27 17-42 44-46-2 27-16 42-44 46z" fill={accent} stroke={text} strokeLinejoin="round" strokeWidth="3" />
+      <path d="M240 101c-17-14-19-31-7-51 18 14 20 31 7 51z" fill={onAccent} stroke={text} strokeLinejoin="round" strokeWidth="3" />
+      <circle cx="285" cy="88" r="10" fill={onAccent} stroke={text} strokeWidth="3" />
+      <circle cx="144" cy="73" r="8" fill={onAccent} stroke={text} strokeWidth="3" />
+
+      <path d="M187 197h106l-12 83h-82z" fill={primary} stroke={text} strokeLinejoin="round" strokeWidth="4" />
+      <path d="M198 216h84m-80 22h73" stroke={onPrimary} strokeLinecap="round" strokeWidth="5" />
+      <path d="M174 198h132v13H174z" fill={accent} stroke={text} strokeLinejoin="round" strokeWidth="4" />
+    </svg>
+  );
+}

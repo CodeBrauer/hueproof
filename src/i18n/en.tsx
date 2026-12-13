@@ -276,7 +276,12 @@ export const en = {
     } satisfies Record<Role, string>,
     rolesLabel: "Roles",
     resetRoles: "Reset roles",
-    visuals: { card: "Business card", slide: "Presentation slide", pattern: "Pattern" },
+    visuals: {
+      card: "Business card",
+      slide: "Presentation slide",
+      pattern: "Pattern",
+      illustration: "A potted flower arrangement with overlapping leaves, blossoms, and a sunlit arch.",
+    },
     cardName: "Alex Morgan",
     cardRole: "Design Lead",
     cardStudio: "studio",

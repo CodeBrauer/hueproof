@@ -20,6 +20,7 @@ The page is a white sheet on a four-column grid, and the palette is the only col
   to reach 4.5:1 on the page background of the current theme; below that, and as the icon, the ring. Nothing
   else in the interface is colored.
 - **Color is never the only cue.** Contrast levels carry an icon, difference categories a symbol.
+- **Palette previews use semantic roles.** The Preview tab applies the selected palette roles to a card, slide, pattern and original flower illustration.
 - **Editable text shows it without hovering.** Hex codes and names in the palette have a dotted underline;
   the hex code also shows its `#` and a picker icon.
 

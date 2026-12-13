@@ -267,7 +267,12 @@ export const de: Dictionary = {
     },
     rolesLabel: "Rollen",
     resetRoles: "Rollen zurücksetzen",
-    visuals: { card: "Visitenkarte", slide: "Präsentationsfolie", pattern: "Muster" },
+    visuals: {
+      card: "Visitenkarte",
+      slide: "Präsentationsfolie",
+      pattern: "Muster",
+      illustration: "Ein Blumenarrangement im Topf mit überlappenden Blättern, Blüten und einem sonnigen Torbogen.",
+    },
     cardName: "Alex Morgan",
     cardRole: "Designleitung",
     cardStudio: "studio",
