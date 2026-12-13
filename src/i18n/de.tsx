@@ -465,11 +465,13 @@ export const de: Dictionary = {
       },
       method: {
         question: "WCAG oder APCA?",
-        answer: (wcag, apca) => (
+        answer: (wcag, apca, wcag3) => (
           <>
-            Vorschriften zur Barrierefreiheit beziehen sich auf WCAG 2 ({wcag}); nutze dieses Verhältnis, wenn du
-            konform sein musst. {apca} ist ein neueres Verfahren, das berücksichtigt, welche Farbe der Text ist. Es ist
-            nicht Teil von WCAG 2 und eignet sich am besten als zweite Meinung.
+            Für Konformität solltest du derzeit das WCAG-2-Kontrastverhältnis verwenden ({wcag}). {apca} ist ein
+            neueres Verfahren, das berücksichtigt, welche Farbe der Text ist, gehört aber nicht zu WCAG 2. WCAG 3 ist
+            noch ein Arbeitsentwurf: Die Textkontrast-Anforderung wird weiter ausgearbeitet, und der Algorithmus steht
+            noch nicht fest ({wcag3}). Hueproof zeigt deshalb noch kein WCAG-3-Kontrastergebnis an. Nutze APCA als
+            zusätzliche Hilfe beim Gestalten, nicht als Ersatz für die WCAG-2-Konformität.
           </>
         ),
       },
