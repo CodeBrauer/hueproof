@@ -1,8 +1,8 @@
 name: Dependabot auto-merge
 
-# pull_request_target, because workflows that Dependabot triggers on pull_request only get a read-only token.
-# Safe here: the job never checks out or runs code from the PR, it only reads Dependabot's metadata.
-on: pull_request_target
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on public repositories by default.
+# Dependabot's runs get a write token through the permissions below; the job only reads Dependabot's metadata.
+on: pull_request
 
 permissions:
   contents: write
