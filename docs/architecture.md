@@ -37,7 +37,7 @@ preview image is a static PNG per language, because a static site cannot render 
 | Saved palettes | `localStorage`, key `hueproof:saved-palettes:v1` | `src/lib/storage.ts` |
 | Language picked with the switch | `localStorage`, key `hueproof:locale` | `src/i18n/locales.ts` |
 | Light or dark theme | `localStorage`, through `next-themes` | `src/components/providers.tsx` |
-| Selected tab, vision simulation, open dialog | React state, reset on reload | `src/components/palette-app.tsx` |
+| Selected tab, contrast method shared by Contrast and Scales, vision simulation, open dialog | React state, reset on reload | `src/components/palette-app.tsx` |
 | Image in the import dialog | Memory only, while the dialog is open; never uploaded | `src/components/dialogs/import-dialog.tsx` |
 
 ## The palette store

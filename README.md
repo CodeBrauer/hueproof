@@ -24,7 +24,9 @@ color conversions and export. No backend: the palette lives in the URL fragment
 - Contrast cards and matrix (WCAG 2 or APCA), with fix suggestions for pairs that narrowly miss a level
 - Color vision: seven simulated deficiencies with how common each group is, pairwise ΔE, largest set
   without a confusable pair
-- Warm/cool balance; preview as business card, presentation slide and pattern with role assignment
+- Warm/cool balance; preview as a business card, presentation slide, pattern and illustration with role assignment
+- Palette lightness scales: compare ten shared OKLCH stops per color, check text contrast on white and black,
+  and copy or add any swatch
 - Per color: HEX, RGB, HSL, HWB, CMYK, LAB, LCH, LUV, XYZ, OKLCH; shades, tints, tones, harmonies; sourced notes on meaning
 - Import from pasted text (hex codes separated by commas, spaces or lines, CSS, `name: #hex`, Coolors links)
 - Colors from an image: choose a file, drop or paste it, or take a photo on a phone. Start from its dominant colors,
@@ -77,7 +79,7 @@ from its [pricing page](https://coolors.co/pricing). Tools change: if a cell is 
 | Suggestions to fix a failing pair | ✅ | ✅ in the two-color checker | ✅ | ❌ | ❌ |
 | Color vision simulation | ✅ 7 types, with how common each is | ✅ 4 types | ✅ 3 types | ❌ | ✅ 8 types |
 | Warns about colors that look alike | ✅ per pair (CIEDE2000) | ❌ | ✅ | ❌ | ❌ |
-| Preview on designs | ✅ business card, slide, pattern | ➖ some layouts, all with 💎 | ✅ one sample page | ✅ a website | ✅ examples |
+| Preview on designs | ✅ business card, slide, pattern, illustration | ➖ some layouts, all with 💎 | ✅ one sample page | ✅ a website | ✅ examples |
 | Export | CSS, SCSS, Tailwind v4, JSON, W3C design tokens, SVG, PNG, PDF Basic and Full | PDF, image, CSS, ASE, SVG, code, Tailwind; advanced options 💎 | ASE, JPEG | CSS, SCSS, Tailwind, framework themes, PNG | HTML, CSS, LESS, XML, text, PNG, ACO, GPL |
 
 ¹ The pricing page lists 5 colors for Free and 10 for Pro; when checked, the generator also let a visitor
@@ -178,7 +180,7 @@ src/app/           One route group per language, each with its own root layout
 src/i18n/          Dictionaries and locale helpers
 src/lib/color/     Color logic without UI: contrast, vision simulation, fixes, formats, URL
 src/lib/           Palette store (URL + history), import, export, storage
-src/components/    UI; analysis/ holds the four analysis tabs, dialogs/ the import, export and library dialogs
+src/components/    UI; analysis/ holds the five analysis tabs, dialogs/ the import, export and library dialogs
 src/data/          Sourced statements for the "Meaning" tab (both languages); the hex word list
 mcp/               MCP server for AI agents (npm package hueproof-mcp), built on src/lib/color/
 scripts/           Open Graph image and hex word list generators

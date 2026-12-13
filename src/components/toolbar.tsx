@@ -84,7 +84,7 @@ function LanguageSwitch() {
             href={`${BASE_PATH}${LOCALE_PATHS[target]}`}
             hrefLang={target}
             lang={target}
-            aria-label={SWITCH_LABELS[target]}
+            aria-label={`${target.toUpperCase()} — ${SWITCH_LABELS[target]}`}
             onClick={(event) => {
               event.preventDefault();
               writeLocaleChoice(target);

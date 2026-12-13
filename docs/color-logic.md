@@ -18,6 +18,7 @@ All of it lives in `src/lib/color/` as pure functions. Colors are lowercase `#rr
 | `image.ts` | Which colors dominate an image, where do they sit, and which color is under a point? | Modified median cut (MMCQ) in OKLCH through [`colorthief`](https://github.com/lokesh/color-thief), on a scaled-down copy of the image; locations by distance in OKLab on a grid |
 | `family.ts` | Which basic color term (red, brown, …)? | Boundaries in OKLCH; selects the notes in the Meaning tab |
 | `formats.ts`, `variations.ts` | Conversions, shades, tints, tones, harmonies | `culori` |
+| `variations.ts` | Palette scales at ten evenly spaced OKLCH lightness stops from 0.95 to 0.10 | `culori`, reducing chroma as needed to fit sRGB |
 
 ## The numbers
 

@@ -86,6 +86,7 @@ export const en = {
     allDistinct: "All colors distinguishable",
     temperature: (warm: string, cool: string) => `${warm} warm · ${cool} cool`,
     preview: "Card, slide and pattern",
+    scales: "Light to dark",
   },
 
   tabs: {
@@ -94,6 +95,15 @@ export const en = {
     vision: "Color vision",
     temperature: "Temperature",
     preview: "Preview",
+    scales: "Scales",
+  },
+
+  scales: {
+    title: "Palette lightness scales",
+    description: "Compare colors at the same OKLCH lightness. Each swatch is measured as text on white and on black. Select a swatch to copy it or add it to the palette. The arrow keys move between swatches.",
+    color: "Palette color",
+    onWhite: "On white",
+    onBlack: "On black",
   },
 
   tiers: {
@@ -276,7 +286,13 @@ export const en = {
     } satisfies Record<Role, string>,
     rolesLabel: "Roles",
     resetRoles: "Reset roles",
-    visuals: { card: "Business card", slide: "Presentation slide", pattern: "Pattern" },
+    visuals: {
+      card: "Business card",
+      slide: "Presentation slide",
+      pattern: "Pattern",
+      illustration: "Illustration",
+    },
+    illustrationDescription: "A potted flower arrangement with overlapping leaves, blossoms, and a sunlit arch.",
     cardName: "Alex Morgan",
     cardRole: "Design Lead",
     cardStudio: "studio",
@@ -493,11 +509,12 @@ export const en = {
       },
       method: {
         question: "Should I use WCAG or APCA?",
-        answer: (wcag: ReactNode, apca: ReactNode): ReactNode => (
+        answer: (wcag: ReactNode, apca: ReactNode, wcag3: ReactNode): ReactNode => (
           <>
-            Accessibility regulations refer to WCAG 2 ({wcag}), so use its ratio when you need to conform. {apca} is a
-            newer method that takes into account which color is the text. It is not part of WCAG 2 and is best used as
-            a second opinion.
+            For conformance today, use the WCAG 2 contrast ratio ({wcag}). {apca} is a newer method that accounts for
+            which color is the text, but it is not part of WCAG 2. WCAG 3 is still a working draft: its text-contrast
+            requirement is developing, and its algorithm has not been decided ({wcag3}). Until it is, {SITE_NAME} offers no
+            WCAG 3 contrast result. Use APCA as an additional design check, not as a substitute for WCAG 2 conformance.
           </>
         ),
       },

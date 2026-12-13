@@ -1,11 +1,30 @@
-import { converter, formatHex, interpolate } from "culori";
+import { clampChroma, converter, formatHex, interpolate } from "culori";
 
 const VARIATION_STEPS = 8;
 const TONE_STEPS = 9;
 const MONOCHROME_LIGHTNESS_STEP = 0.1;
 const SIMILAR_HUE_STEP = 8;
 
+// Heuristic scale stops, evenly spaced from light to dark with room for hue at either end.
+const SCALE_STEP_COUNT = 10;
+const SCALE_LIGHTEST = 0.95;
+const SCALE_DARKEST = 0.1;
+const SCALE_LIGHTNESSES: readonly number[] = Array.from(
+  { length: SCALE_STEP_COUNT },
+  (_, index) => SCALE_LIGHTEST + (SCALE_DARKEST - SCALE_LIGHTEST) * (index / (SCALE_STEP_COUNT - 1)),
+);
+
 const toHsl = converter("hsl");
+const toOklch = converter("oklch");
+
+/** Adjusts a color to each shared OKLCH lightness, reducing chroma as needed to fit sRGB. */
+export function colorScale(hex: string) {
+  const base = toOklch(hex)!;
+  return SCALE_LIGHTNESSES.map((lightness) => ({
+    lightness,
+    hex: formatHex(clampChroma({ ...base, l: lightness }, "oklch")),
+  }));
+}
 
 function fromHsl(h: number, s: number, l: number): string {
   return formatHex({ mode: "hsl", h: ((h % 360) + 360) % 360, s, l });

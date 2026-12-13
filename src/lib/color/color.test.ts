@@ -1,3 +1,4 @@
+import { converter } from "culori";
 import { beforeAll, describe, expect, it } from "vitest";
 import { apcaLc, contrastTier, formatContrast, nearMissTarget, pairContrast, readableOn, wcagRatio } from "./contrast";
 import { analyzePairs, colorDifference, largestSafeSet } from "./difference";
@@ -18,7 +19,7 @@ import {
 import { classifyTemperature } from "./temperature";
 import { DEFAULT_PALETTE } from "./types";
 import { parsePalette, serializePalette } from "./url";
-import { harmonies, shades, tints } from "./variations";
+import { colorScale, harmonies, shades, tints } from "./variations";
 import { simulate } from "./vision";
 
 const [gold, white, emerald, red, mint] = DEFAULT_PALETTE.map((color) => color.hex);
@@ -207,6 +208,21 @@ describe("classification", () => {
 });
 
 describe("variations and formats", () => {
+  it.each(["#ffff00", "#0000ff", "#ff0000", "#808080", "#000000", "#ffffff"])(
+    "maps %s to the shared OKLCH lightness stops in sRGB",
+    (hex) => {
+      const steps = colorScale(hex);
+      const toOklch = converter("oklch");
+      expect(steps).toHaveLength(10);
+      for (const [index, step] of steps.entries()) {
+        expect(step.lightness).toBeCloseTo(0.95 - (0.85 * index) / 9);
+        expect(step.hex).toMatch(/^#[0-9a-f]{6}$/);
+        // The serialized sRGB channels are rounded to 8 bits.
+        expect(toOklch(step.hex)!.l).toBeCloseTo(step.lightness, 2);
+      }
+    },
+  );
+
   it("moves shades towards black and tints towards white", () => {
     expect(wcagRatio(shades(mint).at(-1)!, "#000000")).toBeLessThan(wcagRatio(mint, "#000000"));
     expect(wcagRatio(tints(mint).at(-1)!, "#ffffff")).toBeLessThan(wcagRatio(mint, "#ffffff"));

@@ -87,7 +87,7 @@ function NameField({ color }: { color: PaletteColor }) {
         if (event.key === "Enter" || event.key === "Escape") event.currentTarget.blur();
       }}
       className={cn(
-        "w-full min-w-0 truncate rounded-sm bg-transparent outline-none placeholder:text-current placeholder:opacity-50",
+        "h-6 w-full min-w-0 truncate rounded-sm bg-transparent outline-none placeholder:text-current placeholder:opacity-50",
         EDITABLE_UNDERLINE,
         "focus:bg-[color-mix(in_srgb,currentColor_10%,transparent)]",
         HOVER_TINT,
@@ -255,7 +255,7 @@ export function ColorColumn({
             </label>
           </PopoverContent>
         </Popover>
-        <div className="flex w-full min-w-0 items-baseline gap-1 text-[13px] max-md:opacity-80 md:text-muted-foreground">
+        <div className="flex w-full min-w-0 items-baseline gap-1 text-[13px] md:text-muted-foreground">
           <span className="shrink-0 tabular-nums" aria-hidden="true">
             {String(position).padStart(2, "0")} ·
           </span>

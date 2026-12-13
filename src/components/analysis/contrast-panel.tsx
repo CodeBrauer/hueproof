@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ContrastMethod } from "@/components/analysis/contrast-method";
 import { FixButton } from "@/components/analysis/fix-button";
 import { TIER_ICONS, TierBadge } from "@/components/analysis/tier-badge";
 import { Field, Panel } from "@/components/panel";
@@ -274,11 +275,12 @@ function Cards({ mode, samples }: { mode: ContrastMode; samples: Sample[] }) {
 interface ContrastPanelProps {
   colors: PaletteColor[];
   nameOf: (color: PaletteColor) => string;
+  mode: ContrastMode;
+  onModeChange: (mode: ContrastMode) => void;
 }
 
-export function ContrastPanel({ colors, nameOf }: ContrastPanelProps) {
+export function ContrastPanel({ colors, nameOf, mode, onModeChange }: ContrastPanelProps) {
   const t = useT();
-  const [mode, setMode] = useState<ContrastMode>("wcag");
   const [view, setView] = useState<"matrix" | "cards">("cards");
   const [includeExtremes, setIncludeExtremes] = useState(false);
 
@@ -311,17 +313,7 @@ export function ContrastPanel({ colors, nameOf }: ContrastPanelProps) {
 
   return (
     <div>
-      <Field label={t.contrast.method}>
-        <Segmented
-          label={t.contrast.method}
-          value={mode}
-          onChange={setMode}
-          options={[
-            { value: "wcag", label: "WCAG 2" },
-            { value: "apca", label: "APCA" },
-          ]}
-        />
-      </Field>
+      <ContrastMethod mode={mode} onChange={onModeChange} />
       <Field label={t.contrast.layout}>
         <Segmented
           label={t.contrast.layout}
