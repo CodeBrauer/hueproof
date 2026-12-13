@@ -189,7 +189,7 @@ export function PatternVisual({ colors, texts }: VisualProps) {
 export function IllustrationVisual({ colors, texts }: VisualProps) {
   const { background, surface, text, primary, accent, onPrimary, onAccent } = colors;
   return (
-    <svg viewBox={VIEW_BOX} role="img" aria-label={texts.visuals.illustration} className="block w-full">
+    <svg viewBox={VIEW_BOX} role="img" aria-label={texts.illustrationDescription} className="block w-full">
       <rect width="480" height="300" fill={background} />
       <path d="M52 300V112a188 188 0 0 1 376 0v188z" fill={surface} />
       <circle cx="356" cy="82" r="34" fill={accent} />
