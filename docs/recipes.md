@@ -15,8 +15,19 @@ A sentence with variable parts is a function, so each language can order the wor
 
 ## Add an export format
 
-Add an entry to `EXPORT_FORMATS` in `src/lib/export.ts` (`id`, `label`, `filename`, `mimeType`, `build`).
+For a downloadable file, add an entry to `EXPORT_FORMATS` in `src/lib/export.ts`
+(`id`, `label`, `filename`, `mimeType`, `build`).
 The export dialog lists it automatically. Add a test to `src/lib/lib.test.ts`.
+
+The two PDF options render `palette-report.tsx` inside the export dialog. Its print stylesheet puts the report in
+normal page flow, keeps table rows together and repeats table headers across pages. Basic lists the palette's named
+swatches, HEX, RGB and approximate CMYK values. Full adds palette-only contrast pairs (WCAG 2 once and APCA in both
+text/background directions), color vision simulations and pair checks, plus temperature labels and shares.
+
+The browser's print dialog handles the paper settings, pagination and PDF destination via `window.print()`.
+HTML headings and tables keep the text selectable without a PDF dependency. A library such as pdf-lib offers direct
+file download and control over page layout, with added work for fonts, text wrapping and table pagination.
+When changing the report, print Basic and Full in both languages and check swatches, selectable text and page breaks.
 
 ## Add an analysis tab
 

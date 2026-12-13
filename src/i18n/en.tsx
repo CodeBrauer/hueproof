@@ -378,6 +378,26 @@ export const en = {
     copy: "Copy",
     copiedWhat: (format: string) => `${format} code`,
     imageFailed: "The image could not be created in this browser",
+    pdfBasic: "PDF Basic",
+    pdfFull: "PDF Full",
+    pdfDescription: "Choose Save as PDF or the PDF option in your browser’s print dialog.",
+    pdfBasicContents: "Color swatches, names and HEX, RGB and CMYK values.",
+    pdfFullContents: "Color swatches and values, plus WCAG 2 and APCA contrast, color vision and warm/cool balance.",
+    printPdf: "Print / Save as PDF",
+  },
+
+  paletteReport: {
+    title: "Color palette",
+    color: "Color",
+    cmykNote: "CMYK percentages are approximate and use no print profile.",
+    pair: "Pair",
+    wcag: "WCAG 2",
+    apca: "APCA",
+    apcaForward: "First on second",
+    apcaReverse: "Second on first",
+    visionType: "Vision type",
+    worstVision: "Vision type with the smallest difference",
+    distinctness: "Distinguishability",
   },
 
   importDialog: {

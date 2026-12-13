@@ -368,6 +368,26 @@ export const de: Dictionary = {
     copy: "Kopieren",
     copiedWhat: (format) => `${format}-Code`,
     imageFailed: "Das Bild konnte in diesem Browser nicht erstellt werden",
+    pdfBasic: "PDF Basis",
+    pdfFull: "PDF Voll",
+    pdfDescription: "Wähle im Druckdialog deines Browsers „Als PDF speichern“ oder die PDF-Option.",
+    pdfBasicContents: "Farbmuster, Namen und Werte in HEX, RGB und CMYK.",
+    pdfFullContents: "Farbmuster und Werte, dazu WCAG-2- und APCA-Kontrast, Farbsehen und Warm/Kühl-Verteilung.",
+    printPdf: "Drucken / Als PDF speichern",
+  },
+
+  paletteReport: {
+    title: "Farbpalette",
+    color: "Farbe",
+    cmykNote: "Die CMYK-Prozentwerte sind Näherungen ohne Druckprofil.",
+    pair: "Paar",
+    wcag: "WCAG 2",
+    apca: "APCA",
+    apcaForward: "Erste auf zweiter",
+    apcaReverse: "Zweite auf erster",
+    visionType: "Sehtyp",
+    worstVision: "Sehtyp mit dem geringsten Unterschied",
+    distinctness: "Unterscheidbarkeit",
   },
 
   importDialog: {
