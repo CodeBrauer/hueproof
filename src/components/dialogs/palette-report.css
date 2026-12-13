@@ -7,15 +7,16 @@
 }
 
 @media print {
-  /* Radix renders the dialog directly in the body and locks its scroll. */
-  body:has(> .palette-report-dialog[data-state="open"]) {
+  /* Radix portals the dialog into the body and locks its scroll. */
+  body:has(.palette-report-dialog[data-state="open"]) {
     color-scheme: light;
     background: Canvas;
     overflow: visible !important;
     margin: 0 !important;
   }
 
-  body:has(> .palette-report-dialog[data-state="open"]) > :not(.palette-report-dialog),
+  /* Along the path to the open dialog, hide every branch without it, however deep the portal nests it. */
+  :has(.palette-report-dialog[data-state="open"]) > :not(.palette-report-dialog, :has(.palette-report-dialog[data-state="open"])),
   .palette-report-dialog[data-state="open"] > :not(.palette-report) {
     display: none;
   }
