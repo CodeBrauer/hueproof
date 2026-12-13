@@ -477,7 +477,7 @@ export const en = {
           <>
             For conformance today, use the WCAG 2 contrast ratio ({wcag}). {apca} is a newer method that accounts for
             which color is the text, but it is not part of WCAG 2. WCAG 3 is still a working draft: its text-contrast
-            requirement is developing, and its algorithm has not been decided ({wcag3}). Until it is, Hueproof offers no
+            requirement is developing, and its algorithm has not been decided ({wcag3}). Until it is, {SITE_NAME} offers no
             WCAG 3 contrast result. Use APCA as an additional design check, not as a substitute for WCAG 2 conformance.
           </>
         ),
