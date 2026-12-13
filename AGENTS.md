@@ -66,7 +66,7 @@ the browser: light and dark, English and German, and at 375 px and 320 px width.
 
 ```
 src/app/           Routes: (en) is /, (de)/de is /de/; globals.css holds the design tokens
-src/components/    UI. analysis/ = the four tabs, dialogs/ = import, export, saved palettes, ui/ = primitives
+src/components/    UI. analysis/ = the five tabs, dialogs/ = import, export, saved palettes, ui/ = primitives
 src/lib/color/     Contrast, vision simulation, differences, fixes, formats, naming
 src/lib/           Palette store, import, export, storage, SVG rendering
 src/i18n/          Dictionaries (en.tsx is the reference) and locale helpers

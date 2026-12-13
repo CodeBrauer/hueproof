@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { ContrastPanel } from "@/components/analysis/contrast-panel";
 import { PreviewPanel } from "@/components/analysis/preview-panel";
+import { ScalesPanel } from "@/components/analysis/scales-panel";
 import { TemperaturePanel } from "@/components/analysis/temperature-panel";
 import { VisionPanel } from "@/components/analysis/vision-panel";
 import { ColorColumn } from "@/components/color-column";
@@ -29,7 +30,7 @@ import { useCopy } from "@/hooks/use-copy";
 import { usePalette } from "@/hooks/use-palette";
 import { useLocale, useT } from "@/i18n/context";
 import { formatPercent } from "@/i18n/locales";
-import { CONTRAST_THRESHOLDS, wcagRatio } from "@/lib/color/contrast";
+import { CONTRAST_THRESHOLDS, wcagRatio, type ContrastMode } from "@/lib/color/contrast";
 import { analyzePairs } from "@/lib/color/difference";
 import { suggestRoles } from "@/lib/color/roles";
 import { temperatureBalance } from "@/lib/color/temperature";
@@ -38,7 +39,7 @@ import type { VisionId } from "@/lib/color/vision";
 import { paletteActions } from "@/lib/palette-store";
 import { cn } from "@/lib/utils";
 
-type AnalysisTab = "contrast" | "vision" | "temperature" | "preview";
+type AnalysisTab = "contrast" | "vision" | "temperature" | "preview" | "scales";
 type Tone = "good" | "warning" | "problem";
 
 /** Elements that handle the keyboard themselves; global shortcuts stay out of their way. */
@@ -48,7 +49,7 @@ const KEYBOARD_OWNERS =
 const COLUMN_AREA = "flex flex-col md:flex-row";
 const SKELETON_COLUMNS = 5;
 
-const ANALYSIS_TABS: readonly AnalysisTab[] = ["contrast", "vision", "temperature", "preview"];
+const ANALYSIS_TABS: readonly AnalysisTab[] = ["contrast", "vision", "temperature", "preview", "scales"];
 
 const TONE_STYLES: Record<Tone, string> = {
   good: "text-emerald-600 dark:text-emerald-400",
@@ -83,6 +84,7 @@ export function PaletteApp() {
   const nameOf = useColorNames();
   const [vision, setVision] = useState<VisionId>("normal");
   const [tab, setTab] = useState<AnalysisTab>("contrast");
+  const [contrastMode, setContrastMode] = useState<ContrastMode>("wcag");
   const [dialog, setDialog] = useState<DialogId | null>(null);
   const [detail, setDetail] = useState<{ id: string; open: boolean } | null>(null);
   const sensors = useSensors(
@@ -117,6 +119,7 @@ export function PaletteApp() {
           : { text: t.status.allDistinct, tone: "good" },
     temperature: { text: t.status.temperature(formatPercent(locale, balance.warm), formatPercent(locale, balance.cool)) },
     preview: { text: t.status.preview },
+    scales: { text: t.status.scales },
   };
 
   function addColor() {
@@ -200,7 +203,7 @@ export function PaletteApp() {
             {/* The tabs are large words; the selected one is dark and carries the accent dot. */}
             <TabsPrimitive.List
               aria-label={t.tabs.label}
-              className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-foreground pt-5 pb-6 md:grid-cols-4"
+              className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-foreground pt-5 pb-6 sm:grid-cols-3 lg:grid-cols-5"
             >
               {ANALYSIS_TABS.map((id) => {
                 const { text, tone } = tabStatus[id];
@@ -229,7 +232,7 @@ export function PaletteApp() {
             </TabsPrimitive.List>
 
             <TabsPrimitive.Content value="contrast" className="outline-none">
-              <ContrastPanel colors={colors} nameOf={nameOf} />
+              <ContrastPanel colors={colors} nameOf={nameOf} mode={contrastMode} onModeChange={setContrastMode} />
             </TabsPrimitive.Content>
             <TabsPrimitive.Content value="vision" className="outline-none">
               <VisionPanel colors={colors} nameOf={nameOf} pairs={pairs} vision={vision} onVisionChange={setVision} />
@@ -239,6 +242,9 @@ export function PaletteApp() {
             </TabsPrimitive.Content>
             <TabsPrimitive.Content value="preview" className="outline-none">
               <PreviewPanel colors={colors} nameOf={nameOf} />
+            </TabsPrimitive.Content>
+            <TabsPrimitive.Content value="scales" className="outline-none">
+              <ScalesPanel colors={colors} nameOf={nameOf} mode={contrastMode} onModeChange={setContrastMode} />
             </TabsPrimitive.Content>
           </TabsPrimitive.Root>
 
