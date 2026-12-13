@@ -100,7 +100,7 @@ export const en = {
 
   scales: {
     title: "Palette lightness scales",
-    description: "Compare colors at the same OKLCH lightness. Each swatch is measured as text on white and on black. Select a swatch to copy it or add it to the palette.",
+    description: "Compare colors at the same OKLCH lightness. Each swatch is measured as text on white and on black. Select a swatch to copy it or add it to the palette. The arrow keys move between swatches.",
     color: "Palette color",
     onWhite: "On white",
     onBlack: "On black",

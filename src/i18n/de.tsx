@@ -92,7 +92,7 @@ export const de: Dictionary = {
 
   scales: {
     title: "Helligkeitsstufen der Palette",
-    description: "Vergleiche Farben bei gleicher OKLCH-Helligkeit. Der Kontrast gilt jeweils für die Farbe als Text auf Weiß und auf Schwarz. Wähle ein Farbfeld, um es zu kopieren oder zur Palette hinzuzufügen.",
+    description: "Vergleiche Farben bei gleicher OKLCH-Helligkeit. Der Kontrast gilt jeweils für die Farbe als Text auf Weiß und auf Schwarz. Wähle ein Farbfeld, um es zu kopieren oder zur Palette hinzuzufügen. Mit den Pfeiltasten wechselst du zwischen den Farbfeldern.",
     color: "Palettenfarbe",
     onWhite: "Auf Weiß",
     onBlack: "Auf Schwarz",
