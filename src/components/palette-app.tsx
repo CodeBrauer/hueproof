@@ -263,6 +263,7 @@ export function PaletteApp() {
             open={dialog === "export"}
             onOpenChange={setDialogOpen("export")}
             colors={colors.map((color) => ({ name: nameOf(color), hex: color.hex }))}
+            pairs={pairs}
           />
         </>
       )}

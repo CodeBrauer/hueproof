@@ -42,6 +42,9 @@ color conversions and export. No backend: the palette lives in the URL fragment
   Figma as variables: create a new collection in the Variables view and drag the file into it. Figma documents this
   for the Professional, Education, Organization, Government and Enterprise plans
   ([Figma help](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables))
+- PDF export in English and German with selectable text. **PDF Basic** includes named swatches and HEX, RGB and
+  approximate CMYK values. **PDF Full** adds pairwise WCAG 2 and APCA contrast, color vision simulations and pair
+  checks, and warm, neutral and cool shares. Choose a version in Export, then save as PDF in the browser's print dialog.
 
 ## Use with AI agents
 
@@ -79,7 +82,7 @@ from its [pricing page](https://coolors.co/pricing). Tools change: if a cell is 
 | Color vision simulation | ✅ 7 types, with how common each is | ✅ 4 types | ✅ 3 types | ❌ | ✅ 8 types |
 | Warns about colors that look alike | ✅ per pair (CIEDE2000) | ❌ | ✅ | ❌ | ❌ |
 | Preview on designs | ✅ business card, slide, pattern, illustration | ➖ some layouts, all with 💎 | ✅ one sample page | ✅ a website | ✅ examples |
-| Export | CSS, SCSS, Tailwind v4, JSON, W3C design tokens, SVG, PNG | PDF, image, CSS, ASE, SVG, code, Tailwind; advanced options 💎 | ASE, JPEG | CSS, SCSS, Tailwind, framework themes, PNG | HTML, CSS, LESS, XML, text, PNG, ACO, GPL |
+| Export | CSS, SCSS, Tailwind v4, JSON, W3C design tokens, SVG, PNG, PDF Basic and Full | PDF, image, CSS, ASE, SVG, code, Tailwind; advanced options 💎 | ASE, JPEG | CSS, SCSS, Tailwind, framework themes, PNG | HTML, CSS, LESS, XML, text, PNG, ACO, GPL |
 
 ¹ The pricing page lists 5 colors for Free and 10 for Pro; when checked, the generator also let a visitor
 without an account add more than 5.

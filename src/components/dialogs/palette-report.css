@@ -1,0 +1,117 @@
+.palette-report {
+  display: none;
+}
+
+@page hueproofReport {
+  margin: 14mm;
+}
+
+@media print {
+  /* Radix portals the dialog into the body and locks its scroll. */
+  body:has(.palette-report-dialog[data-state="open"]) {
+    color-scheme: light;
+    background: Canvas;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  /* Along the path to the open dialog, hide every branch without it, however deep the portal nests it. */
+  :has(.palette-report-dialog[data-state="open"]) > :not(.palette-report-dialog, :has(.palette-report-dialog[data-state="open"])),
+  .palette-report-dialog[data-state="open"] > :not(.palette-report) {
+    display: none;
+  }
+
+  .palette-report-dialog[data-state="open"] {
+    page: hueproofReport;
+    display: block;
+    position: static;
+    max-width: none;
+    padding: 0;
+    translate: none;
+    animation: none;
+    background: none;
+    box-shadow: none;
+    color: CanvasText;
+  }
+
+  .palette-report-dialog[data-state="open"] > .palette-report {
+    display: block;
+    font-size: 10pt;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .palette-report h1,
+  .palette-report h2,
+  .palette-report h3,
+  .palette-report caption {
+    break-after: avoid;
+    font-weight: 600;
+  }
+
+  .palette-report h1 {
+    margin-bottom: 12pt;
+    font-size: 20pt;
+  }
+
+  .palette-report h2 {
+    margin: 16pt 0 4pt;
+    font-size: 14pt;
+  }
+
+  .palette-report h3 {
+    margin-top: 8pt;
+  }
+
+  .palette-report caption {
+    padding-bottom: 3pt;
+    text-align: left;
+  }
+
+  .palette-report p {
+    margin: 4pt 0;
+  }
+
+  .palette-report a {
+    display: inline;
+  }
+
+  .palette-report a svg {
+    display: none;
+  }
+
+  .palette-report table {
+    width: 100%;
+  }
+
+  .palette-report thead {
+    display: table-header-group;
+    break-inside: avoid;
+  }
+
+  .palette-report tr {
+    break-inside: avoid;
+    border-bottom: 0.5pt solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+
+  .palette-report th,
+  .palette-report td {
+    padding: 3pt 5pt;
+    text-align: left;
+  }
+
+  .palette-report thead th {
+    vertical-align: bottom;
+  }
+
+  .palette-report-swatch {
+    display: inline-block;
+    width: 11pt;
+    height: 11pt;
+    border: 0.5pt solid color-mix(in srgb, currentColor 35%, transparent);
+    vertical-align: middle;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
