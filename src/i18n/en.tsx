@@ -67,7 +67,7 @@ export const en = {
     hexCode: "Hex code",
     namePlaceholder: "Name",
     nameLabel: (hex: string) => `Name of ${hex}`,
-    lock: "Lock color (keeps it when generating)",
+    lock: "Lock color for generation and the color wheel",
     unlock: "Unlock color",
     copyHex: "Copy hex code",
     details: "Color details",
@@ -75,6 +75,19 @@ export const en = {
     remove: "Remove color",
     addAfter: "Add a color after this one",
     add: "Add color",
+  },
+
+  wheel: {
+    title: "Color wheel",
+    mode: "Hue mode",
+    rotate: "Rotate together",
+    hint: "Drag a numbered color to turn it, or use the arrow keys (Shift for 10°). Use the numbered row to select overlapping handles.",
+    fixed: "Locked colors and grays stay in place.",
+    color: (index: number) => `Color ${index}`,
+    selectColor: (index: number, hex: string) => `Select color ${index}, ${hex}`,
+    lockedColor: (index: number, hex: string) => `Color ${index}, ${hex}, locked`,
+    grayColor: (index: number, hex: string) => `Color ${index}, ${hex}, no hue`,
+    hueValue: (hue: number, hex: string) => `${hue}°, ${hex}`,
   },
 
   status: {

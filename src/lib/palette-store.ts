@@ -231,6 +231,26 @@ export const paletteActions = {
     update(id, { hex }, "push");
   },
 
+  /**
+   * Apply one wheel edit, provided the palette it started from is still current.
+   * Edits sharing a burst key, such as held arrow keys, become one history entry.
+   */
+  applyWheelHues(
+    from: readonly PaletteColor[],
+    hexes: readonly string[],
+    burstKey?: string,
+  ): readonly PaletteColor[] | undefined {
+    const colors = current();
+    if (colors !== from) return;
+    const edited = colors.map((color, index) => {
+      const hex = hexes[index];
+      return hex && !color.locked && hex !== color.hex ? { ...color, hex } : color;
+    });
+    if (edited.every((color, index) => color === colors[index])) return colors;
+    commit(edited, burstKey ? { burst: burstKey } : "push");
+    return edited;
+  },
+
   replaceAll(entries: PaletteEntry[]): void {
     if (entries.length < MIN_COLORS) return;
     commit(hydrate(entries.slice(0, MAX_COLORS)), "push");

@@ -74,6 +74,13 @@ const HARMONY_OFFSETS: readonly { id: HarmonyId; offsets: readonly number[] }[] 
   { id: "square", offsets: [0, 90, 180, 270] },
 ];
 
+/** Hue offsets for the other colors, shared with the OKLCH wheel. */
+export function harmonyHueOffsets(id: HarmonyId): readonly number[] {
+  const offsets = HARMONY_OFFSETS.find((rule) => rule.id === id)?.offsets.filter((offset) => offset !== 0);
+  // Monochromatic harmonies vary lightness, not hue, so the other colors share the anchor's hue.
+  return offsets?.length ? offsets : [0];
+}
+
 /** Classic color-wheel harmonies: hue rotations in HSL, the convention most color tools share. */
 export function harmonies(hex: string): Harmony[] {
   const { h = 0, s, l } = toHsl(hex)!;

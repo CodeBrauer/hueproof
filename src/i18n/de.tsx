@@ -59,7 +59,7 @@ export const de: Dictionary = {
     hexCode: "Hex-Code",
     namePlaceholder: "Name",
     nameLabel: (hex) => `Name von ${hex}`,
-    lock: "Farbe sperren (bleibt beim Generieren erhalten)",
+    lock: "Farbe beim Generieren und im Farbrad sperren",
     unlock: "Farbe entsperren",
     copyHex: "Hex-Code kopieren",
     details: "Details zur Farbe",
@@ -67,6 +67,19 @@ export const de: Dictionary = {
     remove: "Farbe entfernen",
     addAfter: "Farbe hinter dieser einfügen",
     add: "Farbe hinzufügen",
+  },
+
+  wheel: {
+    title: "Farbrad",
+    mode: "Farbtonmodus",
+    rotate: "Gemeinsam drehen",
+    hint: "Drehe eine nummerierte Farbe durch Ziehen oder mit den Pfeiltasten (Umschalt für 10°). Wähle über die Zahlenreihe einen überlappenden Griff aus.",
+    fixed: "Gesperrte Farben und Grautöne bleiben an ihrer Position.",
+    color: (index) => `Farbe ${index}`,
+    selectColor: (index, hex) => `Farbe ${index} auswählen, ${hex}`,
+    lockedColor: (index, hex) => `Farbe ${index}, ${hex}, gesperrt`,
+    grayColor: (index, hex) => `Farbe ${index}, ${hex}, ohne Farbton`,
+    hueValue: (hue, hex) => `${hue}°, ${hex}`,
   },
 
   status: {
