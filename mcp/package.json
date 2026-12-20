@@ -36,13 +36,13 @@
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "^2.5.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "apca-w3": "^0.1.9",
     "culori": "^4.0.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/client": "^2.6.0",
     "color-name-list": "^14.86.0",
     "tsdown": "^0.23.10"
   }
