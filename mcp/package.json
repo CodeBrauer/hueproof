@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.6.0",
-    "color-name-list": "^14.86.0",
-    "tsdown": "^0.23.10"
+    "color-name-list": "^14.90.0",
+    "tsdown": "^0.23.12"
   }
 }
